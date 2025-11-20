@@ -1,0 +1,31 @@
+﻿@model IEnumerable<InsuranceClaimService.Models.ClaimRequest>
+
+<h2>My Claims</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Submit New Claim</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Policy Number</th>
+            <th>Claim Type</th>
+            <th>Description</th>
+            <th>Claim Amount</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in Model)
+        {
+            <tr>
+                <td>@claim.PolicyNumber</td>
+                <td>@claim.ClaimType</td>
+                <td>@claim.Description</td>
+                <td>@claim.ClaimAmount</td>
+                <td>@claim.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,36 @@
+﻿@model IEnumerable<InsuranceClaimService.Models.ClaimRequest>
+
+<h2>All Claims</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Agent</th>
+            <th>Policy Number</th>
+            <th>Claim Type</th>
+            <th>Description</th>
+            <th>Claim Amount</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in Model)
+        {
+            <tr>
+                <td>@claim.Agent?.UserName</td>
+                <td>@claim.PolicyNumber</td>
+                <td>@claim.ClaimType</td>
+                <td>@claim.Description</td>
+                <td>@claim.ClaimAmount</td>
+                <td>@claim.Status</td>
+                <td>
+                    <a asp-action="UpdateStatus" asp-route-id="@claim.Id" asp-route-status="In Review" class="btn btn-warning btn-sm">In Review</a>
+                    <a asp-action="UpdateStatus" asp-route-id="@claim.Id" asp-route-status="Approved" class="btn btn-success btn-sm">Approve</a>
+                    <a asp-action="UpdateStatus" asp-route-id="@claim.Id" asp-route-status="Rejected" class="btn btn-danger btn-sm">Reject</a>
+                    <a asp-action="Delete" asp-route-id="@claim.Id" class="btn btn-outline-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

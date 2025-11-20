@@ -1,0 +1,32 @@
+﻿@model InsuranceClaimService.Models.ClaimRequest
+
+<h2>Submit New Claim</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="PolicyNumber" class="form-label"></label>
+        <input asp-for="PolicyNumber" class="form-control" />
+        <span asp-validation-for="PolicyNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ClaimType" class="form-label"></label>
+        <input asp-for="ClaimType" class="form-control" />
+        <span asp-validation-for="ClaimType" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ClaimAmount" class="form-label"></label>
+        <input asp-for="ClaimAmount" class="form-control" />
+        <span asp-validation-for="ClaimAmount" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Submit Claim</button>
+    <a asp-action="MyClaims" class="btn btn-secondary">Cancel</a>
+</form>
